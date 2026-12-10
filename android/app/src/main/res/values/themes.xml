@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SpendWise" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#0F6B5C</item>
+        <item name="colorPrimaryVariant">#0B4F44</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:statusBarColor">#0B4F44</item>
+        <item name="android:windowBackground">#F3EFE6</item>
+    </style>
+</resources>
