@@ -33,9 +33,9 @@ Render must use **Docker**, not Node (root `package.json` is only for Neon CLI).
 ### Option B — Manual Docker web service
 1. **New** → **Web Service** → connect repo  
 2. **Language:** Docker  
-3. **Root Directory:** `backend`  
-4. **Dockerfile path:** `./Dockerfile`  
-5. **Docker Build Context Directory:** `.` (relative to root directory)  
+3. **Root Directory:** leave **empty**  
+4. **Dockerfile path:** `./backend/Dockerfile`  
+5. **Docker Build Context Directory:** `./backend`  
 6. **Start Command:** leave **empty** (image runs `java -jar /app/app.jar`)
 
 ### Env vars

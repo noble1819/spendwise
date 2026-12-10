@@ -1,15 +1,17 @@
-# IMPORTANT: Create this as a Docker web service (not Node).
-# Root package.json is only for Neon tooling and will confuse Node autodetection
-# if you pick "Web Service" without Docker.
+# Docker web service — paths are relative to the repo root.
+# In the Render dashboard, match these settings if you edit the service manually:
+#   Root Directory: (leave empty)
+#   Dockerfile Path: ./backend/Dockerfile
+#   Docker Build Context Directory: ./backend
+#   Start Command: (leave empty)
 
 services:
   - type: web
     name: spendwise-api
     runtime: docker
     plan: free
-    rootDir: backend
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     healthCheckPath: /api/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE
