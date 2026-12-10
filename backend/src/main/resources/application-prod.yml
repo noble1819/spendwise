@@ -1,11 +1,5 @@
 spring:
-  datasource:
-    # Prefer Neon/Render DATABASE_URL (parsed by DatabaseUrlEnvironmentPostProcessor).
-    # Do NOT default to Docker hostname "postgres" — that breaks cloud deploys.
-    url: ${DB_URL}
-    username: ${DB_USER}
-    password: ${DB_PASSWORD:}
-    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+  # DataSource is provided by ProdDataSourceConfig from DATABASE_URL
   jpa:
     hibernate:
       ddl-auto: validate
@@ -19,6 +13,8 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  autoconfigure:
+    exclude: []
 
 logging:
   level:
