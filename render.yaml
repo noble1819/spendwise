@@ -1,17 +1,16 @@
-# Docker web service — paths are relative to the repo root.
-# In the Render dashboard, match these settings if you edit the service manually:
-#   Root Directory: (leave empty)
-#   Dockerfile Path: ./backend/Dockerfile
-#   Docker Build Context Directory: ./backend
-#   Start Command: (leave empty)
+# Paths relative to repo root. Match these in the Render UI:
+#   Root Directory: (empty)
+#   Dockerfile Path: ./Dockerfile
+#   Docker Build Context Directory: .
+#   Start Command: (empty)
 
 services:
   - type: web
     name: spendwise-api
     runtime: docker
     plan: free
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /api/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE

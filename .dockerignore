@@ -1,0 +1,14 @@
+.git
+.tools
+android
+web/node_modules
+web/dist
+**/target
+**/.idea
+**/*.apk
+**/*.zip
+.env
+.neon
+node_modules
+backend/data
+backend/target
