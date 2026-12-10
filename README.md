@@ -1,6 +1,6 @@
-# SpendWise
+# PanamTrack
 
-Universal UPI & SMS expense tracker for India.
+Universal UPI & SMS expense tracker for India. (*Panam* = money)
 
 **One dashboard. All your spending. Less manual work.**
 
@@ -96,7 +96,7 @@ Open [http://localhost:5173](http://localhost:5173) — Vite proxies `/api` to t
 
 Open `android/` in Android Studio, sync Gradle, run on an emulator/device.
 
-1. Grant **notification access** for SpendWise
+1. Grant **notification access** for PanamTrack
 2. Optionally grant SMS (Play Store distribution needs policy eligibility)
 3. Pay via a supported UPI app → local Room row
 4. Tap **Sync now** (emulator uses `http://10.0.2.2:8080`)
@@ -135,4 +135,4 @@ spendwise/
 
 ## Note on capture completeness
 
-Android can only read notifications the user authorizes. Some UPI apps hide, group, or omit details — SpendWise does **not** promise 100% capture. Unparsed items go to **Needs review**.
+Android can only read notifications the user authorizes. Some UPI apps hide, group, or omit details — PanamTrack does **not** promise 100% capture. Unparsed items go to **Needs review**.

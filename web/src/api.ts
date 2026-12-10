@@ -80,7 +80,7 @@ export async function downloadExport(kind: 'csv' | 'excel', month?: string) {
   const blob = await res.blob()
   const disposition = res.headers.get('Content-Disposition') || ''
   const match = disposition.match(/filename="?([^"]+)"?/)
-  const filename = match?.[1] || `spendwise.${kind === 'csv' ? 'csv' : 'xlsx'}`
+  const filename = match?.[1] || `panamtrack.${kind === 'csv' ? 'csv' : 'xlsx'}`
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url

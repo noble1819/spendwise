@@ -1,4 +1,4 @@
-# Deploy SpendWise (Netlify + Render)
+# Deploy PanamTrack (Netlify + Render)
 
 Netlify serves the dashboard. Render runs the API + Postgres. Android talks to the Render API URL over HTTPS.
 
@@ -24,15 +24,29 @@ Repo: https://github.com/noble1819/spendwise
 
 ## 3. Deploy API on Render
 
-1. Open [https://dashboard.render.com](https://dashboard.render.com)
-2. **New** → **Blueprint** → connect `noble1819/spendwise`
-3. Apply `render.yaml` (creates `spendwise-api` on the free web plan)
-4. In Render → `spendwise-api` → **Environment**:
-   - `DATABASE_URL` = Neon connection string from step 2
-   - `CORS_ORIGINS` = your Netlify URL once you have it (e.g. `https://spendwise-xxxx.netlify.app`)
-   - Note generated `SPENDWISE_PASSWORD` and `SPENDWISE_USERNAME` (`admin`)
-5. Wait until the service is **Live**
-6. Copy the API URL, e.g. `https://spendwise-api-xxxx.onrender.com`
+Render must use **Docker**, not Node (root `package.json` is only for Neon CLI).
+
+### Option A — Blueprint
+1. [dashboard.render.com](https://dashboard.render.com) → **New** → **Blueprint** → `noble1819/spendwise`
+2. Apply `render.yaml`
+
+### Option B — Manual Docker web service
+1. **New** → **Web Service** → connect repo  
+2. **Language:** Docker  
+3. **Root Directory:** `backend`  
+4. **Dockerfile path:** `./Dockerfile`  
+5. **Docker Build Context Directory:** `.` (relative to root directory)  
+6. **Start Command:** leave **empty** (image runs `java -jar /app/app.jar`)
+
+### Env vars
+- `DATABASE_URL` = Neon connection string from step 2  
+- `SPRING_PROFILES_ACTIVE` = `prod`  
+- `SPENDWISE_USERNAME` = `admin`  
+- `SPENDWISE_PASSWORD` = (set a strong password)  
+- `JWT_SECRET` = (32+ random characters)  
+- `CORS_ORIGINS` = your Netlify URL once you have it  
+
+Copy the API URL, e.g. `https://spendwise-api-xxxx.onrender.com`
 
 Health check: `https://YOUR-API.onrender.com/api/health`
 
@@ -55,7 +69,7 @@ Open the Netlify site → sign in with Render’s `SPENDWISE_USERNAME` / `SPENDW
 
 ## 5. Connect Android
 
-In the SpendWise app:
+In the PanamTrack app:
 
 | Field | Value |
 | --- | --- |

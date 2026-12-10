@@ -33,7 +33,7 @@ export default function LoginPage() {
     <div className="login-shell">
       <form className="login-card" onSubmit={onSubmit}>
         <div className="brand">
-          <strong>SpendWise</strong>
+          <strong>PanamTrack</strong>
           <span>Sign in to your personal dashboard</span>
         </div>
         {error && <div className="login-error">{error}</div>}

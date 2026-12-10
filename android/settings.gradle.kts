@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SpendWise"
+rootProject.name = "PanamTrack"
 include(":app")

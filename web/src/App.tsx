@@ -19,7 +19,7 @@ function AppShell() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <strong>SpendWise</strong>
+          <strong>PanamTrack</strong>
           <span>One dashboard. All your spending. Less manual work.</span>
         </div>
         <nav className="nav">

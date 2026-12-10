@@ -32,7 +32,7 @@ public class AnalyticsController {
     public ResponseEntity<byte[]> exportCsv(@RequestParam(required = false) String month) {
         byte[] data = exportService.exportCsv(month);
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=spendwise-" + safeMonth(month) + ".csv")
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=panamtrack-" + safeMonth(month) + ".csv")
                 .contentType(MediaType.parseMediaType("text/csv"))
                 .body(data);
     }
@@ -41,7 +41,7 @@ public class AnalyticsController {
     public ResponseEntity<byte[]> exportExcel(@RequestParam(required = false) String month) {
         byte[] data = exportService.exportExcel(month);
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=spendwise-" + safeMonth(month) + ".xlsx")
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=panamtrack-" + safeMonth(month) + ".xlsx")
                 .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))
                 .body(data);
     }

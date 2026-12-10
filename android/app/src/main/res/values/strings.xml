@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SpendWise</string>
-    <string name="notification_listener_label">SpendWise UPI capture</string>
+    <string name="app_name">PanamTrack</string>
+    <string name="notification_listener_label">PanamTrack UPI capture</string>
     <string name="tagline">Capture UPI + SMS offline. Sync when online.</string>
     <string name="enable_notifications">Enable notification access</string>
     <string name="enable_sms">Allow SMS (Play policy restricted)</string>
