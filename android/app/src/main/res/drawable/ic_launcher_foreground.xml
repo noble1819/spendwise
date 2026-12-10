@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- subtle track -->
+    <path
+        android:pathData="M30,76 L44,62 L54,68 L78,42"
+        android:strokeWidth="5"
+        android:strokeColor="#D7EFE8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+
+    <!-- coin disk -->
+    <path
+        android:fillColor="#FFFDF8"
+        android:pathData="M54,36 A18,18 0 1,1 53.99,36 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeWidth="2.5"
+        android:strokeColor="#0F6B5C"
+        android:pathData="M54,40 A14,14 0 1,1 53.99,40 Z" />
+
+    <!-- stylized rupee -->
+    <path
+        android:fillColor="#0F6B5C"
+        android:pathData="M46,47 h16 v2.8 h-5.4 c0.6,1 0.9,2.1 0.9,3.3 c0,1.1 -0.3,2.1 -0.7,2.9 H62 v2.8 h-5.6 c-1.2,2.4 -3.6,4 -6.5,4.4 v-2.9 c1.8,-0.3 3.3,-1.4 4,-2.9 H46 v-2.8 h6.2 c0.3,-0.7 0.5,-1.5 0.5,-2.4 c0,-1 -0.2,-1.9 -0.7,-2.7 H46 z" />
+</vector>
