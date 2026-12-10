@@ -37,3 +37,5 @@ spendwise-*.apk
 Thumbs.db
 .env
 .env.local
+.neon
+node_modules/
