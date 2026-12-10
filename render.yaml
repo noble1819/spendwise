@@ -20,9 +20,9 @@ services:
       - key: SPENDWISE_USERNAME
         value: admin
       - key: SPENDWISE_PASSWORD
-        generateValue: true
+        sync: false
       - key: JWT_SECRET
-        generateValue: true
+        sync: false
       - key: JWT_TTL_SECONDS
         value: "86400"
       - key: CORS_ORIGINS
