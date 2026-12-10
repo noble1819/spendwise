@@ -1,9 +1,21 @@
-# Build from repo root so Render context always includes backend/src
+# Build from repo root so Render context includes backend/
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /app
+
+COPY docker/maven-settings.xml /root/.m2/settings.xml
 COPY backend/pom.xml .
+
+# Warm dependency cache (separate layer); tolerate transient mirror blips
+RUN mvn -B -s /root/.m2/settings.xml \
+    -Dmaven.wagon.http.retryHandler.count=10 \
+    -Dmaven.wagon.http.retryHandler.requestSentEnabled=true \
+    dependency:go-offline -DskipTests || true
+
 COPY backend/src ./src
-RUN mvn -q -DskipTests package
+RUN mvn -B -s /root/.m2/settings.xml \
+    -Dmaven.wagon.http.retryHandler.count=10 \
+    -Dmaven.wagon.http.retryHandler.requestSentEnabled=true \
+    -DskipTests package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
