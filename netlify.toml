@@ -1,0 +1,20 @@
+# Netlify hosts the React dashboard and proxies /api → Render.
+#
+# Site settings:
+#   Base directory: (repo root)
+#   Build command:  npm --prefix web ci && API_ORIGIN=$API_ORIGIN npm --prefix web run build
+#   Publish dir:    web/dist
+#
+# Required env vars in Netlify UI:
+#   API_ORIGIN = https://spendwise-api-xxxx.onrender.com   (no trailing slash)
+
+[build]
+  base = "."
+  command = "npm --prefix web ci && npm --prefix web run build"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA + API proxy are written at build time into web/dist/_redirects
+# by scripts/write-netlify-redirects.mjs when API_ORIGIN is set.

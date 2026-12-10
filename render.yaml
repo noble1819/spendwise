@@ -1,0 +1,29 @@
+# Render Blueprint — API only (free web tier).
+# Create a free Postgres on Neon (https://neon.tech), then paste DATABASE_URL
+# into this service's Environment in the Render dashboard.
+#
+# Or: Dashboard → New → PostgreSQL (paid) and link DATABASE_URL manually.
+
+services:
+  - type: web
+    name: spendwise-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DATABASE_URL
+        sync: false
+      - key: SPENDWISE_USERNAME
+        value: admin
+      - key: SPENDWISE_PASSWORD
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_TTL_SECONDS
+        value: "86400"
+      - key: CORS_ORIGINS
+        sync: false

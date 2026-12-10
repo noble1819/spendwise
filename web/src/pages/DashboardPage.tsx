@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { api } from '../api'
+import { api, downloadExport } from '../api'
 import { currentMonth, formatDateTime, inr } from '../format'
 import type { DashboardSummary, Transaction } from '../types'
 
@@ -55,12 +55,12 @@ export default function DashboardPage() {
             value={month}
             onChange={(e) => setMonth(e.target.value)}
           />
-          <a className="btn" href={api.exportCsvUrl(month)}>
+          <button className="btn" type="button" onClick={() => downloadExport('csv', month)}>
             Export CSV
-          </a>
-          <a className="btn primary" href={api.exportExcelUrl(month)}>
+          </button>
+          <button className="btn primary" type="button" onClick={() => downloadExport('excel', month)}>
             Export Excel
-          </a>
+          </button>
         </div>
       </div>
 

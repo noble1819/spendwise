@@ -4,17 +4,62 @@ services:
     container_name: spendwise-db
     environment:
       POSTGRES_DB: spendwise
-      POSTGRES_USER: spendwise
-      POSTGRES_PASSWORD: spendwise
-    ports:
-      - "5432:5432"
+      POSTGRES_USER: ${DB_USER:-spendwise}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - spendwise_pg:/var/lib/postgresql/data
+    networks:
+      - spendwise
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U spendwise -d spendwise"]
       interval: 5s
       timeout: 5s
       retries: 10
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+    container_name: spendwise-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/spendwise
+      DB_USER: ${DB_USER:-spendwise}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SPENDWISE_USERNAME: ${SPENDWISE_USERNAME:-admin}
+      SPENDWISE_PASSWORD: ${SPENDWISE_PASSWORD:?Set SPENDWISE_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (32+ chars)}
+      JWT_TTL_SECONDS: ${JWT_TTL_SECONDS:-86400}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8088,http://127.0.0.1:8088}
+    networks:
+      - spendwise
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 50s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+    container_name: spendwise-web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8088}:80"
+    networks:
+      - spendwise
+    restart: unless-stopped
 
 volumes:
   spendwise_pg:
+
+networks:
+  spendwise:
+    driver: bridge

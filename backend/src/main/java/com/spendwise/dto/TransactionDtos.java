@@ -98,6 +98,23 @@ public final class TransactionDtos {
     ) {
     }
 
+    public record NotificationIngestRequest(
+            String packageName,
+            String title,
+            String text,
+            LocalDateTime receivedAt,
+            String deviceId
+    ) {
+    }
+
+    public record SmsIngestRequest(
+            String sender,
+            @NotBlank String body,
+            LocalDateTime receivedAt,
+            String deviceId
+    ) {
+    }
+
     public record PageResponse<T>(
             List<T> content,
             int page,

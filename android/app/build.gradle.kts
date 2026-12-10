@@ -14,12 +14,26 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
-        buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8080\"")
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = file("../keystore/spendwise-release.jks")
+            storePassword = "spendwise123"
+            keyAlias = "spendwise"
+            keyPassword = "spendwise123"
+        }
     }
 
     buildFeatures {
-        buildConfig = true
         viewBinding = true
+    }
+
+    buildTypes {
+        getByName("release") {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
+        }
     }
 
     compileOptions {

@@ -11,7 +11,7 @@ Offline-first capture on Android (notification listener + optional SMS), sync to
 | Layer | Tech |
 | --- | --- |
 | Android collector | Kotlin, NotificationListenerService, Room, OkHttp |
-| API | Java 21, Spring Boot 3, JPA (H2 by default / PostgreSQL optional) |
+| API | Java 21, Spring Boot 3, JWT auth, Flyway, PostgreSQL (prod) / H2 (dev) |
 | Web dashboard | React + Vite + TypeScript + Recharts |
 
 ## MVP features
@@ -26,6 +26,7 @@ Offline-first capture on Android (notification listener + optional SMS), sync to
 - Budget limits per category
 - CSV / Excel export
 - **Needs review** queue for unrecognized payloads
+- Single-user JWT login for personal deploys
 
 ## Security principles
 
@@ -33,35 +34,53 @@ Offline-first capture on Android (notification listener + optional SMS), sync to
 - Parse on-device first; sync transaction fields only
 - No Accessibility Service scraping
 - Never collect UPI PINs, OTPs, or banking credentials
+- API requires Bearer JWT (except `/api/health` and `/api/auth/login`)
 
-## Quick start
+## Cloud deploy (Netlify + Render)
 
-### 1. API
+Dashboard on **Netlify**, API + DB on **Render** (Postgres via Neon). Android uses the Render HTTPS URL — no LAN/firewall setup.
+
+See **[DEPLOY.md](DEPLOY.md)** for step-by-step.
+
+## Production deploy (Docker)
+
+Personal single-user stack: Postgres + API + nginx web UI.
+
+```bash
+cp .env.example .env
+# edit .env — set DB_PASSWORD, SPENDWISE_PASSWORD, JWT_SECRET (32+ chars)
+
+docker compose up --build -d
+```
+
+Open [http://localhost:8088](http://localhost:8088) and sign in with `SPENDWISE_USERNAME` / `SPENDWISE_PASSWORD`.
+
+- Postgres is **not** published to the host
+- Terminate TLS at your reverse proxy / host if exposing publicly
+- Change all secrets before any real use
+
+Useful checks:
+
+```bash
+curl http://localhost:8088/api/health
+curl -i http://localhost:8088/api/transactions   # expect 401
+curl -X POST http://localhost:8088/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"your-password"}'
+```
+
+## Local development
+
+### 1. API (dev profile, H2 + seed data)
 
 ```bash
 cd backend
 mvn spring-boot:run
 ```
+
+Defaults: username `admin`, password `changeme`, JWT secret from `application.yml`.
 
 API: [http://localhost:8080/api/health](http://localhost:8080/api/health)
-
-Uses embedded H2 file DB by default (`backend/data/spendwise`). Seed data loads on first boot.
-
-Optional PostgreSQL:
-
-```bash
-docker compose up -d
-```
-
-```bash
-# Windows PowerShell
-$env:DB_URL="jdbc:postgresql://localhost:5432/spendwise"
-$env:DB_USER="spendwise"
-$env:DB_PASSWORD="spendwise"
-$env:DB_DRIVER="org.postgresql.Driver"
-cd backend
-mvn spring-boot:run
-```
 
 ### 2. Web dashboard
 
@@ -71,7 +90,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173)
+Open [http://localhost:5173](http://localhost:5173) — Vite proxies `/api` to the backend.
 
 ### 3. Android app
 
@@ -82,12 +101,21 @@ Open `android/` in Android Studio, sync Gradle, run on an emulator/device.
 3. Pay via a supported UPI app → local Room row
 4. Tap **Sync now** (emulator uses `http://10.0.2.2:8080`)
 
+Android JWT sync against the secured API is a follow-up; use a logged-in session / token when wiring it.
+
 ## API overview
+
+Public:
+
+- `GET /api/health`
+- `POST /api/auth/login` → `{ token, expiresAt }`
+
+Authenticated (`Authorization: Bearer <token>`):
 
 - `GET /api/dashboard?month=YYYY-MM`
 - `GET /api/transactions`
 - `POST /api/transactions/manual`
-- `POST /api/transactions/sync` — offline batch from Android
+- `POST /api/transactions/sync`
 - `POST /api/transactions/ingest/notification`
 - `POST /api/transactions/ingest/sms`
 - `POST /api/transactions/{id}/review`
@@ -98,10 +126,11 @@ Open `android/` in Android Studio, sync Gradle, run on an emulator/device.
 
 ```
 spendwise/
-  android/     # offline collector
-  backend/     # Spring Boot API
-  web/         # React dashboard
-  docker-compose.yml
+  android/             # offline collector
+  backend/             # Spring Boot API
+  web/                 # React dashboard + nginx.conf
+  docker-compose.yml   # prod stack
+  .env.example
 ```
 
 ## Note on capture completeness

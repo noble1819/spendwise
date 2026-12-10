@@ -1,10 +1,20 @@
-import { NavLink, Route, Routes } from 'react-router-dom'
-import DashboardPage from './pages/DashboardPage'
-import TransactionsPage from './pages/TransactionsPage'
+import { NavLink, Route, Routes, useNavigate } from 'react-router-dom'
+import { clearSession } from './auth'
+import RequireAuth from './components/RequireAuth'
 import BudgetsPage from './pages/BudgetsPage'
+import DashboardPage from './pages/DashboardPage'
+import LoginPage from './pages/LoginPage'
 import ReviewPage from './pages/ReviewPage'
+import TransactionsPage from './pages/TransactionsPage'
 
-export default function App() {
+function AppShell() {
+  const navigate = useNavigate()
+
+  const logout = () => {
+    clearSession()
+    navigate('/login', { replace: true })
+  }
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -20,6 +30,9 @@ export default function App() {
           <NavLink to="/review">Needs review</NavLink>
           <NavLink to="/budgets">Budgets</NavLink>
         </nav>
+        <button className="btn ghost logout-btn" type="button" onClick={logout}>
+          Sign out
+        </button>
       </aside>
       <main className="main">
         <Routes>
@@ -30,5 +43,21 @@ export default function App() {
         </Routes>
       </main>
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route
+        path="/*"
+        element={
+          <RequireAuth>
+            <AppShell />
+          </RequireAuth>
+        }
+      />
+    </Routes>
   )
 }

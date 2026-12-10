@@ -1,8 +1,10 @@
 package com.spendwise.controller;
 
 import com.spendwise.dto.TransactionDtos.ManualTransactionRequest;
+import com.spendwise.dto.TransactionDtos.NotificationIngestRequest;
 import com.spendwise.dto.TransactionDtos.PageResponse;
 import com.spendwise.dto.TransactionDtos.ReviewActionRequest;
+import com.spendwise.dto.TransactionDtos.SmsIngestRequest;
 import com.spendwise.dto.TransactionDtos.SyncBatchRequest;
 import com.spendwise.dto.TransactionDtos.SyncBatchResponse;
 import com.spendwise.dto.TransactionDtos.TransactionResponse;
@@ -23,7 +25,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/transactions")
@@ -60,49 +61,38 @@ public class TransactionController {
     }
 
     @PostMapping("/ingest/notification")
-    public TransactionResponse ingestNotification(@RequestBody Map<String, Object> body) {
+    public TransactionResponse ingestNotification(@Valid @RequestBody NotificationIngestRequest request) {
         return transactionService.ingestNotification(
-                asString(body.get("packageName")),
-                asString(body.get("title")),
-                asString(body.get("text")),
-                parseDate(body.get("receivedAt")),
-                asString(body.get("deviceId"))
+                request.packageName(),
+                request.title(),
+                request.text(),
+                request.receivedAt() != null ? request.receivedAt() : LocalDateTime.now(),
+                request.deviceId()
         );
     }
 
     @PostMapping("/ingest/sms")
-    public TransactionResponse ingestSms(@RequestBody Map<String, Object> body) {
+    public TransactionResponse ingestSms(@Valid @RequestBody SmsIngestRequest request) {
         return transactionService.ingestSms(
-                asString(body.get("sender")),
-                asString(body.get("body")),
-                parseDate(body.get("receivedAt")),
-                asString(body.get("deviceId"))
+                request.sender(),
+                request.body(),
+                request.receivedAt() != null ? request.receivedAt() : LocalDateTime.now(),
+                request.deviceId()
         );
     }
 
     @PostMapping("/{id}/review")
-    public TransactionResponse review(@PathVariable Long id, @RequestBody ReviewActionRequest request) {
+    public TransactionResponse review(@PathVariable Long id, @Valid @RequestBody ReviewActionRequest request) {
         return transactionService.review(id, request);
     }
 
     @PutMapping("/{id}")
-    public TransactionResponse update(@PathVariable Long id, @RequestBody UpdateTransactionRequest request) {
+    public TransactionResponse update(@PathVariable Long id, @Valid @RequestBody UpdateTransactionRequest request) {
         return transactionService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         transactionService.delete(id);
-    }
-
-    private String asString(Object value) {
-        return value == null ? null : String.valueOf(value);
-    }
-
-    private LocalDateTime parseDate(Object value) {
-        if (value == null) {
-            return LocalDateTime.now();
-        }
-        return LocalDateTime.parse(String.valueOf(value));
     }
 }
